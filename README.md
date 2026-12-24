@@ -382,3 +382,12 @@ alembic upgrade head
 本项目仅供学习、研究和技术交流使用，请遵守相关平台和服务条款，不要用于违规、滥用或非法用途。
 
 因使用本项目产生的任何风险和后果，由使用者自行承担。
+
+
+## 📦 Model Weights
+Model weights are for non-commercial research unless stated otherwise.
+Check model card for extra constraints.
+## ⚠️ Limitation
+No guarantee of safety or fairness.
+## 📄 License
+MIT
