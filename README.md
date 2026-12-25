@@ -441,3 +441,41 @@ public void onItemCreated(ItemCreatedEvent e) {
 Any Spring property can be overridden via `application-*.yml` or environment variables.
 
 Full guide: [docs/extension-points.md](docs/extension-points.md)
+
+
+## Batch Processing
+
+For large data operations, use Spring Batch.
+
+### Example: Daily cleanup
+```java
+@Configuration
+public class CleanupJobConfig {
+    @Bean
+    public Job cleanupJob(JobBuilderFactory jbf, Step deleteOldStep) {
+        return jbf.get("daily-cleanup")
+            .start(deleteOldStep)
+            .build();
+    }
+
+    @Bean
+    public Step deleteOldStep(StepBuilderFactory sbf,
+                              ItemReader<Item> reader,
+                              ItemWriter<Item> writer) {
+        return sbf.get("delete-old")
+            .<Item, Item>chunk(100)
+            .reader(reader)
+            .writer(writer)
+            .build();
+    }
+}
+```
+
+### Trigger manually
+```java
+jobLauncher.run(cleanupJob, new JobParametersBuilder()
+    .addLong("timestamp", System.currentTimeMillis()).toJobParameters());
+```
+
+### Monitor
+`/actuator/batch-jobs` — job status, step progress, item counts.
